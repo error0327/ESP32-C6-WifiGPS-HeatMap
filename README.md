@@ -9,18 +9,20 @@ An ESP-IDF project for the Seeed XIAO ESP32-C6 that hosts a secure Wi-Fi scannin
 - SPIFFS-backed logging with `/spiffs/logs.csv` for persistence.
 - Battery monitoring via ADC (voltage, percentage, status) with live updates on the dashboard.
 - Leaflet-based heat map generation for visualizing logged RSSI data.
-![WhatsApp Image 2025-12-15 at 16 59 24_59a05277](https://github.com/user-attachments/assets/165e72b5-6270-42e3-a4ec-78451e7ef3f2)
-![WhatsApp Image 2025-12-15 at 14 23 11_aeeb26e7](https://github.com/user-attachments/assets/0e605054-f921-49d7-a766-d43aa08b8658)
-![WhatsApp Image 2025-12-15 at 14 23 10_a40a5661](https://github.com/user-attachments/assets/aa99a63b-2a52-4f0b-96e8-00472db34b73)
+![WhatsApp Image 2025-12-15 at 16 59 24_59a05277](https://github.com/user-attachments/assets/1d464522-82ae-449e-9b8a-df10f251d026)
+![WhatsApp Image 2025-12-15 at 14 23 11_aeeb26e7](https://github.com/user-attachments/assets/6b16a65f-5fa4-4a78-9314-345b0b6792fe)
+![WhatsApp Image 2025-12-15 at 14 23 10_a40a5661](https://github.com/user-attachments/assets/5d8fb51d-fdf2-41db-adb0-075208546acd)
+
 
 ## Hardware
 - Board: Seeed Studio XIAO ESP32-C6 (or compatible ESP32-C6 module).
 - Battery input connected to ADC1 channel 0 (GPIO0) through a voltage divider matching `VOLTAGE_DIVIDER_RATIO` in `main.c` (default 2:1).
 - Optional external antenna control on GPIO14 (configured in `init_wifi_ap`).
 
-![WhatsApp Image 2025-12-15 at 14 23 08_3ca2399e](https://github.com/user-attachments/assets/cb552796-6255-4a15-8843-3febc5773ab4)
-![WhatsApp Image 2025-12-15 at 14 23 07_0dc82ab6](https://github.com/user-attachments/assets/61eeafb3-191d-4257-845b-c52025a20ec4)
-![WhatsApp Image 2025-12-15 at 14 08 31_482caac7](https://github.com/user-attachments/assets/915e2458-76de-49af-91c8-6ce29a6f5e71)
+![WhatsApp Image 2025-12-15 at 14 23 08_3ca2399e](https://github.com/user-attachments/assets/5e656233-02fe-4d2b-8357-e17b2cf65492)
+![WhatsApp Image 2025-12-15 at 14 23 07_0dc82ab6](https://github.com/user-attachments/assets/f9ada872-bd1d-4acb-9302-9625e19419d5)
+![WhatsApp Image 2025-12-15 at 14 08 31_482caac7](https://github.com/user-attachments/assets/ed63a62e-8d78-4e55-b122-66e95a59aa6f)
+
 
 
 ## Prerequisites
