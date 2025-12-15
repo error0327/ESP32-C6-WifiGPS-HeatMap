@@ -1,0 +1,28 @@
+# Build artifacts
+/build/
+/bootloader/
+/bootloader-prefix/
+/CMakeFiles/
+
+# CMake/Ninja cache files
+/CMakeCache.txt
+/build.ninja
+/compile_commands.json
+
+# VS Code and editor files
+/.vscode/
+
+# ESP-IDF generated configs
+/sdkconfig
+/sdkconfig.old
+/sdkconfig.ci
+
+# Git metadata (safety)
+/.git/
+.gitmodules
+
+# Local HTTPS identities and generated firmware
+**/key.pem
+**/cert.pem
+*.key
+/build-*/
