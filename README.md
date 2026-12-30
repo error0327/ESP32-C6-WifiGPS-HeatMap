@@ -4,7 +4,7 @@ An ESP-IDF project for the Seeed XIAO ESP32-C6 that hosts a secure Wi-Fi scannin
 
 ## Features
 - Access point + station mode so the device can both serve clients and scan nearby Wi-Fi networks.
-- HTTPS web interface with bundled certificate/key for local secure access.
+- HTTPS web interface with a locally generated certificate and private key.
 - Single-scan and continuous tracking modes with CSV export.
 - SPIFFS-backed logging with `/spiffs/logs.csv` for persistence.
 - Battery monitoring via ADC (voltage, percentage, status) with live updates on the dashboard.
@@ -34,10 +34,15 @@ An ESP-IDF project for the Seeed XIAO ESP32-C6 that hosts a secure Wi-Fi scannin
 
 ## Building
 ```powershell
-cd "C:\Users\error\Downloads\Personal Projects\Wifi_Loger"
+cd "ESP32-C6-WifiGPS-HeatMap"
+idf.py set-target esp32c6
 idf.py build
 ```
-The first invoke configures CMake/Ninja and compiles all components. Subsequent builds reuse the cached configuration.
+The first build configures CMake and generates a self-signed HTTPS certificate for `192.168.4.1` using the ESP-IDF Python environment. The build keeps the certificate and private key in `build/tls/` and embeds them in the firmware. Incremental builds reuse that pair.
+
+Use a separate build directory for each device. A fresh build directory generates a new identity. To replace an exposed key, rebuild in a new directory and flash the device. Keep build files and firmware binaries private because they contain the key. Never reuse an identity from an older published build.
+
+To check local certificate generation without hardware, run `python tests/test_local_tls.py` from the project root.
 
 ## Flashing Firmware
 ```powershell
@@ -75,7 +80,7 @@ Edit `main/main.c` to update `WIFI_SSID` and `WIFI_PASSWORD` from their default 
 ## Customization
 - Update Wi-Fi credentials in `main/main.c` (`WIFI_SSID`, `WIFI_PASSWORD`).
 - Adjust `VOLTAGE_DIVIDER_RATIO` and ADC channel definitions for alternate battery sensing hardware.
-- Replace the TLS certificate/key by updating `cert.pem` and `key.pem` and rebuilding (they are embedded via `EMBED_TXTFILES`).
+- To supply your own HTTPS identity, place a matching `cert.pem` and unencrypted `key.pem` in the local build directory under `tls/` before configuration. A partial or mismatched pair stops configuration.
 
 ## License
 This project inherits component licenses from ESP-IDF and third-party dependencies under `managed_components`. Review their respective `LICENSE` files as needed.
